@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Student Hub Pro - Academic Productivity Suite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5d1a;
+            --secondary-color: #2e8b57;
+            --accent-color: #4caf50;
+            --light-color: #f1f8e9;
+            --dark-color: #1b4332;
+            --text-color: #2f3e46;
+            --card-bg: #ffffff;
+            --danger-color: #e53935;
+            --warning-color: #ff9800;
+            --success-color: #43a047;
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f9f9f7 0%, #e8f5e9 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 70px 20px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            opacity: 0.9;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        nav {
+            background: var(--card-bg);
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--dark-color);
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--light-color);
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--dark-color);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        button, .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:hover, .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        button.secondary {
+            background: #e0e0e0;
+            color: var(--text-color);
+        }
+
+        button.secondary:hover {
+            background: #d0d0d0;
+        }
+
+        button.danger {
+            background: var(--danger-color);
+        }
+
+        button.danger:hover {
+            background: #c62828;
+        }
+
+        input, textarea, select {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: var(--light-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        li:hover {
+            background: #e8f5e9;
+        }
+
+        .task-content {
+            flex-grow: 1;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .overdue {
+            background: #ffebee !important;
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .completed {
+            opacity: 0.7;
+            background: #e8f5e9 !important;
+            text-decoration: line-through;
+        }
+
+        .task-priority {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .priority-high {
+            background: #ffebee;
+            color: var(--danger-color);
+        }
+
+        .priority-medium {
+            background: #fff8e1;
+            color: var(--warning-color);
+        }
+
+        .priority-low {
+            background: #e8f5e9;
+            color: var(--success-color);
+        }
+
+        .timer-display {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--dark-color);
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .ttt-board {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            grid-gap: 8px;
+            margin: 20px auto;
+        }
+
+        .ttt-cell {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+            font-weight: bold;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .ttt-cell:hover {
+            background: #f5f5f5;
+            transform: scale(1.05);
+        }
+
+        .ttt-cell.X {
+            color: var(--primary-color);
+        }
+
+        .ttt-cell.O {
+            color: var(--secondary-color);
+        }
+
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 70px);
+            grid-gap: 8px;
+            margin: 20px auto;
+        }
+
+        .memory-card {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-color);
+            color: white;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            color: var(--text-color);
+        }
+
+        .memory-card.matched {
+            background: var(--accent-color);
+            cursor: default;
+        }
+
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-color);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .task-category {
+            display: inline-block;
+            padding: 3px 10px;
+            background: #e3f2fd;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #1565c0;
+            margin-right: 8px;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 5px solid var(--success-color);
+        }
+
+        .notification.error {
+            border-left: 5px solid var(--danger-color);
+        }
+
+        .notification.warning {
+            border-left: 5px solid var(--warning-color);
+        }
+
+        .notification-icon {
+            font-size: 1.5rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .dashboard-card {
+            grid-column: span 1;
+        }
+
+        .dashboard-card.full-width {
+            grid-column: span 2;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .dua-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .dua-arabic {
+            font-size: 1.8rem;
+            margin: 15px 0;
+            color: var(--primary-color);
+            direction: rtl;
+        }
+
+        .dua-transliteration {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .dua-meaning {
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+
+        .favorite-btn {
+            background: var(--warning-color);
+        }
+
+        .favorite-btn:hover {
+            background: #ff8c00;
+        }
+
+        .favorite-btn.favorited {
+            background: var(--success-color);
+        }
+
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-card.full-width {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-display {
+                font-size: 2.5rem;
+            }
+            
+            .ttt-board {
+                grid-template-columns: repeat(3, 70px);
+            }
+            
+            .ttt-cell {
+                width: 70px;
+                height: 70px;
+            }
+            
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .dua-arabic {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Dark theme */
+        body.dark-theme {
+            --primary-color: #4caf50;
+            --secondary-color: #66bb6a;
+            --accent-color: #81c784;
+            --light-color: #1e1e1e;
+            --dark-color: #e8f5e9;
+            --text-color: #e0e0e0;
+            --card-bg: #2d2d2d;
+            background: linear-gradient(135deg, #121212 0%, #1e1e1e 100%);
+        }
+
+        body.dark-theme .card {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-theme li {
+            background: #3d3d3d;
+        }
+
+        body.dark-theme input,
+        body.dark-theme textarea,
+        body.dark-theme select {
+            background: #3d3d3d;
+            border-color: #555;
+            color: #e0e0e0;
+        }
+
+        body.dark-theme .notification {
+            background: #3d3d3d;
+            color: #e0e0e0;
+        }
+
+        body.dark-theme .empty-state {
+            color: #aaa;
+        }
+
+        body.dark-theme .dua-arabic {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-graduation-cap"></i> Smart Student Hub Pro</h1>
+        <p>Advanced academic productivity suite with task management, study scheduling, focus tools, and wellness features</p>
+        <div class="version-badge">Version 4.0</div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-brain"></i> StudentHub Pro
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#tasks"><i class="fas fa-tasks"></i> Tasks</a>
+                <a href="#schedule"><i class="fas fa-calendar-alt"></i> Schedule</a>
+                <a href="#pomodoro"><i class="fas fa-clock"></i> Focus Timer</a>
+                <a href="#games"><i class="fas fa-gamepad"></i> Games</a>
+                <a href="#duas"><i class="fas fa-pray"></i> Wellness</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Dashboard -->
+        <section id="dashboard">
+            <div class="section-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalTasks">0</div>
+                        <div class="stat-label">Total Tasks</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="completedTasks">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="focusTime">0</div>
+                        <div class="stat-label">Focus Minutes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="productivityScore">0%</div>
+                        <div class="stat-label">Productivity</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard">
+                <div class="card dashboard-card">
+                    <h3><i class="fas fa-chart-line"></i> Productivity Overview</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="productivityBar" style="width: 0%"></div>
+                    </div>
+                    
+                    <div id="dashboardMessage">
+                        <div class="empty-state">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Your Dashboard is Empty</h4>
+                            <p>Start by adding tasks and using the focus timer to see your productivity stats here!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stats" id="advancedStats" style="display: none;">
+                        <div class="stat-item">
+                            <div class="stat-value" id="avgFocus">0</div>
+                            <div class="stat-label">Avg. Focus (hrs)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="tasksDone">0</div>
+                            <div class="stat-label">Tasks This Week</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="onTimeRate">0%</div>
+                            <div class="stat-label">On Time</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card dashboard-card">
+                    <h3><i class="fas fa-bullseye"></i> Quick Actions</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                        <button onclick="openTaskModal()"><i class="fas fa-plus-circle"></i> Add New Task</button>
+                        <button onclick="startPomodoro()" class="secondary"><i class="fas fa-play-circle"></i> Start Focus Session</button>
+                        <button onclick="generateSchedule()" class="secondary"><i class="fas fa-calendar-plus"></i> Generate Schedule</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASKS -->
+        <section id="tasks">
+            <div class="section-header">
+                <h2><i class="fas fa-tasks"></i> Advanced Task Manager</h2>
+                <button onclick="openTaskModal()"><i class="fas fa-plus"></i> Add Task</button>
+            </div>
+            
+            <div class="card">
+                <div class="form-group">
+                    <label for="taskFilter">Filter Tasks:</label>
+                    <select id="taskFilter" onchange="filterTasks()">
+                        <option value="all">All Tasks</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+                
+                <div id="emptyTaskState" class="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h4>No Tasks Yet</h4>
+                    <p>Add your first task to get started with organized studying!</p>
+                    <button onclick="openTaskModal()" style="margin-top: 15px;"><i class="fas fa-plus"></i> Add Your First Task</button>
+                </div>
+                
+                <ul id="taskList" style="display: none;"></ul>
+            </div>
+        </section>
+
+        <!-- STUDY SCHEDULE -->
+        <section id="schedule">
+            <div class="section-header">
+                <h2><i class="fas fa-calendar-alt"></i> Intelligent Study Schedule</h2>
+                <button onclick="generateSchedule()"><i class="fas fa-magic"></i> Generate Schedule</button>
+            </div>
+            
+            <div class="card">
+                <p>Click "Generate Schedule" to create an optimized study plan based on your tasks, deadlines, and estimated time requirements.</p>
+                <div class="schedule-options">
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="studyDuration">Daily Study Duration (hours):</label>
+                        <input type="range" id="studyDuration" min="1" max="8" value="4" onchange="updateDurationValue()">
+                        <span id="durationValue">4 hours</span>
+                    </div>
+                </div>
+                <div id="scheduleContainer" style="margin-top: 30px;">
+                    <div id="emptyScheduleState" class="empty-state">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h4>No Schedule Generated</h4>
+                        <p>Click "Generate Schedule" to create your personalized study plan based on your tasks.</p>
+                    </div>
+                    <ul id="scheduleList" style="display: none;"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- POMODORO TIMER -->
+        <section id="pomodoro">
+            <div class="section-header">
+                <h2><i class="fas fa-clock"></i> Focus Timer</h2>
+                <div>
+                    <button onclick="startPomodoro()" id="startTimerBtn"><i class="fas fa-play"></i> Start</button>
+                    <button onclick="pausePomodoro()" class="secondary" id="pauseTimerBtn" disabled><i class="fas fa-pause"></i> Pause</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="timer-container">
+                    <div class="timer-display" id="pomodoroDisplay">25:00</div>
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <span id="pomodoroStatus" style="font-weight: 600; color: var(--primary-color);">Ready to focus</span>
+                    </div>
+                    
+                    <div class="timer-controls">
+                        <div>
+                            <label for="workDuration">Work (min):</label>
+                            <input type="number" id="workDuration" value="25" min="5" max="60" style="width: 80px;">
+                        </div>
+                        <div>
+                            <label for="breakDuration">Break (min):</label>
+                            <input type="number" id="breakDuration" value="5" min="1" max="30" style="width: 80px;">
+                        </div>
+                    </div>
+                    
+                    <div class="stats" style="margin-top: 30px;">
+                        <div class="stat-item">
+                            <div class="stat-value" id="sessionsCompleted">0</div>
+                            <div class="stat-label">Sessions Today</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalFocusTime">0</div>
+                            <div class="stat-label">Focus Minutes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAMES -->
+        <section id="games">
+            <div class="section-header">
+                <h2><i class="fas fa-gamepad"></i> Brain Boost Games</h2>
+                <p>Take a break with these brain-stimulating games</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card game">
+                    <h3><i class="fas fa-times"></i> Tic-Tac-Toe</h3>
+                    <div class="game-container">
+                        <div class="ttt-board" id="ticTacToe"></div>
+                        <p id="tttResult" style="font-weight: 600; min-height: 24px;">Player X's turn</p>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="resetTTT()"><i class="fas fa-redo"></i> Reset</button>
+                            <button onclick="playComputerMove()" class="secondary"><i class="fas fa-robot"></i> VS Computer</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card game">
+                    <h3><i class="fas fa-calculator"></i> Math Challenge</h3>
+                    <div class="game-container">
+                        <p id="mathQ" style="font-size: 1.5rem; font-weight: 700;">5 + 7 = ?</p>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <input type="number" id="mathA" placeholder="Your answer" style="width: 120px;">
+                            <button onclick="checkMath()"><i class="fas fa-check"></i> Check</button>
+                        </div>
+                        <p id="mathResult" style="font-weight: 600; min-height: 24px;"></p>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <div class="stat-value" id="mathScore">0</div>
+                                <div class="stat-label">Correct</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="mathTotal">0</div>
+                                <div class="stat-label">Attempts</div>
+                            </div>
+                        </div>
+                        <button onclick="newMath()"><i class="fas fa-plus-circle"></i> New Question</button>
+                    </div>
+                </div>
+                
+                <div class="card game">
+                    <h3><i class="fas fa-brain"></i> Memory Cards</h3>
+                    <div class="game-container">
+                        <div class="memory-board" id="memoryGame"></div>
+                        <p id="memoryResult" style="font-weight: 600; min-height: 24px;">Find all matching pairs!</p>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <div class="stat-value" id="movesCount">0</div>
+                                <div class="stat-label">Moves</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="matchesCount">0</div>
+                                <div class="stat-label">Matches</div>
+                            </div>
+                        </div>
+                        <button id="memoryPlayAgain" onclick="initMemory()"><i class="fas fa-redo"></i> Play Again</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ISLAMIC DUAS & WELLNESS -->
+        <section id="duas">
+            <div class="section-header">
+                <h2><i class="fas fa-pray"></i> Wellness & Mindfulness</h2>
+                <p>Spiritual and mental wellness for balanced student life</p>
+            </div>
+            
+            <div class="grid">
+                <!-- DUA 1 -->
+                <div class="card dua-card">
+                    <h3><i class="fas fa-book-open"></i> Dua for Knowledge</h3>
+                    <div class="dua-arabic">رَبِّ زِدْنِي عِلْمًا</div>
+                    <div class="dua-transliteration">"Rabbi zidni ilma"</div>
+                    <div class="dua-meaning">"O my Lord, increase me in knowledge." (Quran 20:114)</div>
+                    
+                    <div class="stats">
+                        <button onclick="addToFavorites('knowledge')" id="knowledgeBtn" class="favorite-btn">
+                            <i class="fas fa-star"></i> Add to Favorites
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- DUA 2 -->
+                <div class="card dua-card">
+                    <h3><i class="fas fa-heart"></i> Dua for Ease</h3>
+                    <div class="dua-arabic">رَبِّ اشْرَحْ لِي صَدْرِي</div>
+                    <div class="dua-transliteration">"Rabbi ishrah li sadri"</div>
+                    <div class="dua-meaning">"O Lord, expand my chest and ease my tasks." (Quran 20:25-28)</div>
+                    
+                    <div class="stats">
+                        <button onclick="addToFavorites('ease')" id="easeBtn" class="favorite-btn">
+                            <i class="fas fa-star"></i> Add to Favorites
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- DUA 3 -->
+                <div class="card dua-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Dua for Success</h3>
+                    <div class="dua-arabic">اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي</div>
+                    <div class="dua-transliteration">"Allahumma anfa'ni bima 'allamtani"</div>
+                    <div class="dua-meaning">"O Allah, benefit me with what You have taught me."</div>
+                    
+                    <div class="stats">
+                        <button onclick="addToFavorites('success')" id="successBtn" class="favorite-btn">
+                            <i class="fas fa-star"></i> Add to Favorites
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Favorites Display -->
+                <div class="card" id="favoritesCard">
+                    <h3><i class="fas fa-star"></i> My Favorite Duas</h3>
+                    <p>Your saved duas will appear here:</p>
+                    <ul id="favoritesList" style="margin-top: 15px;"></ul>
+                    <div class="stats" style="margin-top: 20px;">
+                        <button onclick="clearFavorites()" class="secondary">
+                            <i class="fas fa-trash"></i> Clear All Favorites
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Breathing Exercise -->
+                <div class="card">
+                    <h3><i class="fas fa-lightbulb"></i> Breathing Exercise</h3>
+                    <p>Take a moment to relax with this breathing exercise:</p>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <div id="breathingCircle" style="width: 100px; height: 100px; border-radius: 50%; background: var(--accent-color); margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem;">Ready</div>
+                    </div>
+                    <p style="text-align: center;" id="breathingText">Inhale for 4 seconds, hold for 4, exhale for 6</p>
+                    <div style="text-align: center;">
+                        <button onclick="startBreathingExercise()" id="breathingBtn"><i class="fas fa-play"></i> Start Exercise</button>
+                    </div>
+                </div>
+                
+                        </section>
+
+        <!-- Task Modal -->
+        <div id="taskModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+            <div class="card" style="width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Task</h3>
+                    <button onclick="closeTaskModal()" style="background: none; color: var(--text-color); font-size: 1.5rem; padding: 5px;">&times;</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modalTaskName">Task Name *</label>
+                    <input type="text" id="modalTaskName" placeholder="e.g., Complete Math Assignment">
+                </div>
+                
+                <div class="form-group">
+                    <label for="modalTaskCategory">Category</label>
+                    <select id="modalTaskCategory">
+                        <option value="study">Study</option>
+                        <option value="assignment">Assignment</option>
+                        <option value="project">Project</option>
+                        <option value="exam">Exam Preparation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modalTaskTime">Estimated Time (minutes) *</label>
+                    <input type="number" id="modalTaskTime" min="1" value="30">
+                </div>
+                
+                <div class="form-group">
+                    <label for="modalTaskDate">Due Date *</label>
+                    <input type="date" id="modalTaskDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="modalTaskPriority">Priority</label>
+                    <select id="modalTaskPriority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modalTaskSubtasks">Subtasks (separate by commas)</label>
+                    <textarea id="modalTaskSubtasks" placeholder="e.g., Read chapter 5, Solve problems, Review notes"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 30px;">
+                    <button onclick="addTaskFromModal()" style="flex: 1;"><i class="fas fa-check"></i> Add Task</button>
+                    <button onclick="closeTaskModal()" class="secondary" style="flex: 1;"><i class="fas fa-times"></i> Cancel</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notification -->
+        <div id="notification" class="notification">
+            <div class="notification-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div>
+                <div id="notificationTitle" style="font-weight: 600;">Success!</div>
+                <div id="notificationMessage">Task added successfully.</div>
+            </div>
+            <button onclick="hideNotification()" style="background: none; color: inherit; padding: 0; font-size: 1.2rem;">&times;</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> Smart Student Hub Pro
+            </div>
+            <p>Start fresh and build your productivity from zero!</p>
+            <div class="footer-links">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#tasks">Tasks</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#pomodoro">Focus Timer</a>
+                <a href="#games">Games</a>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.7;">&copy; 2025 StudentHub Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+        let currentTaskFilter = 'all';
+        let pomodoroInterval = null;
+        let pomodoroRunning = false;
+        let isBreakTime = false;
+        let totalFocusTime = parseInt(localStorage.getItem('totalFocusTime')) || 0;
+        let sessionsCompleted = parseInt(localStorage.getItem('sessionsCompleted')) || 0;
+        let mathScore = 0;
+        let mathTotal = 0;
+        let memoryGameState = { cards: [], flipped: [], matched: [], moves: 0 };
+        let tttBoard = ['', '', '', '', '', '', '', '', ''];
+        let tttCurrentPlayer = 'X';
+        let tttGameOver = false;
+        let breathingInterval = null;
+        let breathingActive = false;
+        let darkMode = localStorage.getItem('darkMode') === 'true';
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize theme
+            if (darkMode) {
+                document.body.classList.add('dark-theme');
+                document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+            }
+            
+            // Initialize components
+            initTicTacToe();
+            initMemory();
+            newMath();
+            updateDashboard();
+            displayTasks();
+            updateTotalFocusTime();
+            updateSessionsCompleted();
+            displayFavorites();
+            
+            // Set today's date as default in task modal
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('modalTaskDate').value = today;
+            
+            // Set up smooth scrolling for navigation
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                            
+                            // Update active nav link
+                            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                    }
+                });
+            });
+        });
+
+        // ===== THEME TOGGLE =====
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark-theme');
+            this.innerHTML = darkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            localStorage.setItem('darkMode', darkMode);
+        });
+
+        // ===== TASK MANAGEMENT =====
+        function openTaskModal() {
+            document.getElementById('taskModal').style.display = 'flex';
+        }
+
+        function closeTaskModal() {
+            document.getElementById('taskModal').style.display = 'none';
+        }
+
+        function addTaskFromModal() {
+            const name = document.getElementById('modalTaskName').value.trim();
+            const category = document.getElementById('modalTaskCategory').value;
+            const time = parseInt(document.getElementById('modalTaskTime').value) || 30;
+            const date = document.getElementById('modalTaskDate').value;
+            const priority = document.getElementById('modalTaskPriority').value;
+            const subtasksText = document.getElementById('modalTaskSubtasks').value;
+            const subtasks = subtasksText.split(',').map(s => s.trim()).filter(s => s);
+            
+            if (!name || !date) {
+                showNotification('Error', 'Please fill in required fields (Name and Date)', 'error');
+                return;
+            }
+            
+            const task = {
+                id: Date.now(),
+                name,
+                category,
+                time,
+                date,
+                priority,
+                subtasks,
+                completed: false,
+                createdAt: new Date().toISOString()
+            };
+            
+            tasks.push(task);
+            saveTasks();
+            displayTasks();
+            updateDashboard();
+            closeTaskModal();
+            
+            // Clear form
+            document.getElementById('modalTaskName').value = '';
+            document.getElementById('modalTaskTime').value = '30';
+            document.getElementById('modalTaskSubtasks').value = '';
+            
+            showNotification('Success', 'Task added successfully!', 'success');
+        }
+
+        function saveTasks() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        function displayTasks() {
+            const taskList = document.getElementById('taskList');
+            const emptyTaskState = document.getElementById('emptyTaskState');
+            
+            let filteredTasks = tasks;
+            
+            if (currentTaskFilter === 'active') {
+                filteredTasks = tasks.filter(task => !task.completed);
+            } else if (currentTaskFilter === 'completed') {
+                filteredTasks = tasks.filter(task => task.completed);
+            } else if (currentTaskFilter === 'overdue') {
+                const today = new Date().toISOString().split('T')[0];
+                filteredTasks = tasks.filter(task => !task.completed && task.date < today);
+            } else if (currentTaskFilter === 'high') {
+                filteredTasks = tasks.filter(task => !task.completed && task.priority === 'high');
+            }
+            
+            if (filteredTasks.length === 0) {
+                emptyTaskState.style.display = 'block';
+                taskList.style.display = 'none';
+                return;
+            }
+            
+            emptyTaskState.style.display = 'none';
+            taskList.style.display = 'block';
+            taskList.innerHTML = '';
+            
+            // Sort by priority and due date
+            filteredTasks.sort((a, b) => {
+                const priorityOrder = { high: 3, medium: 2, low: 1 };
+                if (priorityOrder[b.priority] !== priorityOrder[a.priority]) {
+                    return priorityOrder[b.priority] - priorityOrder[a.priority];
+                }
+                return new Date(a.date) - new Date(b.date);
+            });
+            
+            filteredTasks.forEach(task => {
+                const li = document.createElement('li');
+                li.className = task.completed ? 'completed' : '';
+                
+                // Check if overdue
+                const today = new Date().toISOString().split('T')[0];
+                if (!task.completed && task.date < today) {
+                    li.classList.add('overdue');
+                }
+                
+                // Task content
+                const taskContent = document.createElement('div');
+                taskContent.className = 'task-content';
+                
+                const categorySpan = document.createElement('span');
+                categorySpan.className = 'task-category';
+                categorySpan.textContent = task.category.charAt(0).toUpperCase() + task.category.slice(1);
+                
+                const nameSpan = document.createElement('span');
+                nameSpan.style.fontWeight = '600';
+                nameSpan.textContent = task.name;
+                
+                const prioritySpan = document.createElement('span');
+                prioritySpan.className = `task-priority priority-${task.priority}`;
+                prioritySpan.textContent = task.priority.toUpperCase();
+                
+                const detailsDiv = document.createElement('div');
+                detailsDiv.style.marginTop = '8px';
+                detailsDiv.style.fontSize = '0.9rem';
+                detailsDiv.style.color = '#666';
+                detailsDiv.innerHTML = `
+                    <i class="far fa-clock"></i> ${task.time} min | 
+                    <i class="far fa-calendar"></i> ${formatDate(task.date)} |
+                    ${task.subtasks.length > 0 ? `<i class="fas fa-list"></i> ${task.subtasks.length} subtasks` : ''}
+                `;
+                
+                taskContent.appendChild(categorySpan);
+                taskContent.appendChild(nameSpan);
+                taskContent.appendChild(prioritySpan);
+                taskContent.appendChild(detailsDiv);
+                
+                // Task actions
+                const taskActions = document.createElement('div');
+                taskActions.className = 'task-actions';
+                
+                if (!task.completed) {
+                    const completeBtn = document.createElement('button');
+                    completeBtn.innerHTML = '<i class="fas fa-check"></i>';
+                    completeBtn.title = 'Mark as complete';
+                    completeBtn.style.padding = '8px 12px';
+                    completeBtn.onclick = () => toggleTaskComplete(task.id);
+                    taskActions.appendChild(completeBtn);
+                }
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                deleteBtn.title = 'Delete task';
+                deleteBtn.className = 'danger';
+                deleteBtn.style.padding = '8px 12px';
+                deleteBtn.onclick = () => deleteTask(task.id);
+                taskActions.appendChild(deleteBtn);
+                
+                li.appendChild(taskContent);
+                li.appendChild(taskActions);
+                taskList.appendChild(li);
+            });
+        }
+
+        function toggleTaskComplete(taskId) {
+            const taskIndex = tasks.findIndex(task => task.id === taskId);
+            if (taskIndex !== -1) {
+                tasks[taskIndex].completed = !tasks[taskIndex].completed;
+                if (tasks[taskIndex].completed) {
+                    tasks[taskIndex].completedAt = new Date().toISOString();
+                }
+                saveTasks();
+                displayTasks();
+                updateDashboard();
+                
+                showNotification(
+                    tasks[taskIndex].completed ? 'Task Completed' : 'Task Reopened',
+                    `"${tasks[taskIndex].name}" ${tasks[taskIndex].completed ? 'marked as complete!' : 'reopened.'}`,
+                    tasks[taskIndex].completed ? 'success' : 'warning'
+                );
+            }
+        }
+
+        function deleteTask(taskId) {
+            if (confirm('Are you sure you want to delete this task?')) {
+                tasks = tasks.filter(task => task.id !== taskId);
+                saveTasks();
+                displayTasks();
+                updateDashboard();
+                showNotification('Task Deleted', 'Task has been removed.', 'warning');
+            }
+        }
+
+        function filterTasks() {
+            currentTaskFilter = document.getElementById('taskFilter').value;
+            displayTasks();
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // ===== DASHBOARD =====
+        function updateDashboard() {
+            const totalTasks = tasks.length;
+            const completedTasks = tasks.filter(task => task.completed).length;
+            const productivity = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+            
+            document.getElementById('totalTasks').textContent = totalTasks;
+            document.getElementById('completedTasks').textContent = completedTasks;
+            document.getElementById('focusTime').textContent = totalFocusTime;
+            document.getElementById('productivityScore').textContent = `${productivity}%`;
+            document.getElementById('productivityBar').style.width = `${productivity}%`;
+            
+            // Show/hide empty state
+            const dashboardMessage = document.getElementById('dashboardMessage');
+            const advancedStats = document.getElementById('advancedStats');
+            
+            if (totalTasks === 0 && totalFocusTime === 0) {
+                dashboardMessage.style.display = 'block';
+                advancedStats.style.display = 'none';
+            } else {
+                dashboardMessage.style.display = 'none';
+                advancedStats.style.display = 'flex';
+                updateAdvancedStats();
+            }
+        }
+
+        function updateAdvancedStats() {
+            // Calculate real average focus
+            const avgFocus = sessionsCompleted > 0 ? (totalFocusTime / 60 / sessionsCompleted).toFixed(1) : 0;
+            
+            // Calculate tasks done this week
+            const weekAgo = new Date();
+            weekAgo.setDate(weekAgo.getDate() - 7);
+            const recentTasks = tasks.filter(task => 
+                new Date(task.createdAt) > weekAgo
+            );
+            const tasksDone = recentTasks.filter(t => t.completed).length;
+            
+            // Calculate on-time rate
+            const completedTasks = tasks.filter(t => t.completed);
+            const onTimeTasks = completedTasks.filter(t => {
+                const completedDate = t.completedAt ? new Date(t.completedAt) : new Date();
+                const dueDate = new Date(t.date);
+                return completedDate <= dueDate;
+            }).length;
+            const onTimeRate = completedTasks.length > 0 ? 
+                Math.round((onTimeTasks / completedTasks.length) * 100) : 0;
+            
+            document.getElementById('avgFocus').textContent = avgFocus;
+            document.getElementById('tasksDone').textContent = tasksDone;
+            document.getElementById('onTimeRate').textContent = `${onTimeRate}%`;
+        }
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                window.scrollTo({
+                    top: element.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // ===== STUDY SCHEDULE =====
+        function updateDurationValue() {
+            const duration = document.getElementById('studyDuration').value;
+            document.getElementById('durationValue').textContent = `${duration} hours`;
+        }
+
+        function generateSchedule() {
+    const scheduleList = document.getElementById('scheduleList');
+    const emptyScheduleState = document.getElementById('emptyScheduleState');
+    
+    // Get active, non-completed tasks
+    const activeTasks = tasks.filter(task => !task.completed);
+    
+    if (activeTasks.length === 0) {
+        emptyScheduleState.style.display = 'block';
+        scheduleList.style.display = 'none';
+        emptyScheduleState.innerHTML = `
+            <i class="fas fa-calendar-alt"></i>
+            <h4>No Active Tasks</h4>
+            <p>Add some active tasks first to generate a schedule.</p>
+            <button onclick="openTaskModal()" style="margin-top: 15px;"><i class="fas fa-plus"></i> Add Tasks</button>
+        `;
+        return;
+    }
+    
+    // ⬇⬇⬅⬅⬅ YEH LINES ADD KARO YA MODIFY KARO ⬅⬅⬅⬇⬇
+    emptyScheduleState.style.display = 'none';
+    scheduleList.style.display = 'block';
+    scheduleList.innerHTML = '';
+    
+    // Sort by priority and due date
+    const sortedTasks = [...activeTasks].sort((a, b) => {
+        const priorityOrder = { high: 3, medium: 2, low: 1 };
+        if (priorityOrder[b.priority] !== priorityOrder[a.priority]) {
+            return priorityOrder[b.priority] - priorityOrder[a.priority];
+        }
+        return new Date(a.date) - new Date(b.date);
+    });
+    
+    const studyDuration = parseInt(document.getElementById('studyDuration').value) * 60; // Convert to minutes
+    let totalTime = 0;
+    let hourCounter = 9; // Start at 9 AM
+    
+    // ⬇⬇⬅⬅⬅ YEH LOOP ADD KARO ⬅⬅⬅⬇⬇
+    sortedTasks.forEach((task, index) => {
+        if (totalTime + task.time <= studyDuration) {
+            const li = document.createElement('li');
+            const timeSlot = `${hourCounter}:00 - ${hourCounter + Math.ceil(task.time/60)}:00`;
+            
+            // Subtasks display ka code
+            let subtasksHtml = '';
+            if (task.subtasks && task.subtasks.length > 0) {
+                subtasksHtml = `<br><small><i class="fas fa-list"></i> Subtasks: ${task.subtasks.join(', ')}</small>`;
+            }
+            
+            li.innerHTML = `
+                <strong>${timeSlot}</strong>: ${task.name}
+                <br><small>${task.time} min | ${task.priority.toUpperCase()} priority | ${formatDate(task.date)}</small>
+                ${subtasksHtml}
+            `;
+            
+            scheduleList.appendChild(li);
+            
+            totalTime += task.time;
+            hourCounter += Math.ceil(task.time/60);
+            
+            // Add break after each task except the last one
+            if (index < sortedTasks.length - 1 && totalTime < studyDuration) {
+                const breakLi = document.createElement('li');
+                breakLi.style.background = '#e3f2fd';
+                breakLi.innerHTML = `<strong>${hourCounter}:00 - ${hourCounter + 1}:00</strong>: Break (10 min) - Stretch, hydrate, or quick game`;
+                scheduleList.appendChild(breakLi);
+                hourCounter += 1;
+                totalTime += 10;
+            }
+        }
+    });
+    
+    if (totalTime === 0) {
+        scheduleList.innerHTML = '<li><em>Tasks are too long for the selected study duration. Try increasing study hours.</em></li>';
+    }
+    
+    showNotification('Schedule Generated', 'Your study schedule has been created!', 'success');
+}
+
+        // ===== POMODORO TIMER =====
+        function startPomodoro() {
+            if (pomodoroRunning) return;
+            
+            const workDuration = parseInt(document.getElementById('workDuration').value) || 25;
+            const breakDuration = parseInt(document.getElementById('breakDuration').value) || 5;
+            
+            pomodoroRunning = true;
+            isBreakTime = false;
+            
+            document.getElementById('startTimerBtn').disabled = true;
+            document.getElementById('pauseTimerBtn').disabled = false;
+            document.getElementById('pomodoroStatus').textContent = 'Focus Time - Stay productive!';
+            document.getElementById('pomodoroStatus').style.color = 'var(--primary-color)';
+            
+            startTimer(workDuration * 60, () => {
+                // Work session completed
+                pomodoroRunning = false;
+                sessionsCompleted++;
+                localStorage.setItem('sessionsCompleted', sessionsCompleted);
+                updateSessionsCompleted();
+                
+                // Play notification sound
+                playNotificationSound();
+                
+                // Show break notification
+                showNotification('Break Time!', 'Take a short break to recharge.', 'warning');
+                
+                // Start break timer
+                setTimeout(() => {
+                    if (confirm('Break time! Start your break timer?')) {
+                        isBreakTime = true;
+                        pomodoroRunning = true;
+                        document.getElementById('pomodoroStatus').textContent = 'Break Time - Relax and recharge!';
+                        document.getElementById('pomodoroStatus').style.color = 'var(--secondary-color)';
+                        
+                        startTimer(breakDuration * 60, () => {
+                            // Break completed
+                            pomodoroRunning = false;
+                            isBreakTime = false;
+                            document.getElementById('startTimerBtn').disabled = false;
+                            document.getElementById('pauseTimerBtn').disabled = true;
+                            document.getElementById('pomodoroStatus').textContent = 'Break completed! Ready for next session.';
+                            
+                            // Play notification sound
+                            playNotificationSound();
+                            
+                            showNotification('Break Over', 'Time to get back to work!', 'success');
+                        });
+                    } else {
+                        document.getElementById('startTimerBtn').disabled = false;
+                        document.getElementById('pauseTimerBtn').disabled = true;
+                        document.getElementById('pomodoroStatus').textContent = 'Ready for next session';
+                    }
+                }, 500);
+            });
+        }
+
+        function startTimer(durationInSeconds, onComplete) {
+            let remainingSeconds = durationInSeconds;
+            
+            // Update display immediately
+            updateTimerDisplay(remainingSeconds);
+            
+            pomodoroInterval = setInterval(() => {
+                remainingSeconds--;
+                
+                // Update focus time counter every minute
+                if (!isBreakTime && remainingSeconds % 60 === 0) {
+                    totalFocusTime++;
+                    localStorage.setItem('totalFocusTime', totalFocusTime);
+                    updateTotalFocusTime();
+                    updateDashboard();
+                }
+                
+                updateTimerDisplay(remainingSeconds);
+                
+                if (remainingSeconds <= 0) {
+                    clearInterval(pomodoroInterval);
+                    pomodoroInterval = null;
+                    onComplete();
+                }
+            }, 1000);
+        }
+
+        function pausePomodoro() {
+            if (pomodoroInterval) {
+                clearInterval(pomodoroInterval);
+                pomodoroInterval = null;
+                pomodoroRunning = false;
+                document.getElementById('startTimerBtn').disabled = false;
+                document.getElementById('pauseTimerBtn').disabled = true;
+                document.getElementById('pomodoroStatus').textContent = 'Paused';
+            }
+        }
+
+        function updateTimerDisplay(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            document.getElementById('pomodoroDisplay').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateTotalFocusTime() {
+            document.getElementById('totalFocusTime').textContent = totalFocusTime;
+        }
+
+        function updateSessionsCompleted() {
+            document.getElementById('sessionsCompleted').textContent = sessionsCompleted;
+        }
+
+        function playNotificationSound() {
+            // Create a simple beep sound using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("Audio not supported");
+            }
+        }
+
+        // ===== TIC-TAC-TOE GAME =====
+        function initTicTacToe() {
+            const tttBoardElement = document.getElementById('ticTacToe');
+            tttBoardElement.innerHTML = '';
+            
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('button');
+                cell.className = 'ttt-cell';
+                cell.dataset.index = i;
+                cell.addEventListener('click', () => playTTT(i));
+                tttBoardElement.appendChild(cell);
+            }
+            
+            resetTTT();
+        }
+
+        function playTTT(index) {
+            if (tttGameOver || tttBoard[index] !== '') return;
+            
+            tttBoard[index] = tttCurrentPlayer;
+            updateTTTBoard();
+            
+            if (checkTTTWin()) {
+                tttGameOver = true;
+                document.getElementById('tttResult').textContent = `Player ${tttCurrentPlayer} wins!`;
+                document.getElementById('tttResult').style.color = 'var(--success-color)';
+                return;
+            }
+            
+            if (checkTTTTie()) {
+                tttGameOver = true;
+                document.getElementById('tttResult').textContent = "It's a tie!";
+                document.getElementById('tttResult').style.color = 'var(--warning-color)';
+                return;
+            }
+            
+            tttCurrentPlayer = tttCurrentPlayer === 'X' ? 'O' : 'X';
+            document.getElementById('tttResult').textContent = `Player ${tttCurrentPlayer}'s turn`;
+        }
+
+        function playComputerMove() {
+            if (tttGameOver || tttCurrentPlayer !== 'O') return;
+            
+            // Simple AI: find empty cell
+            const emptyCells = tttBoard.map((cell, index) => cell === '' ? index : -1).filter(index => index !== -1);
+            
+            if (emptyCells.length > 0) {
+                const randomIndex = Math.floor(Math.random() * emptyCells.length);
+                playTTT(emptyCells[randomIndex]);
+            }
+        }
+
+        function checkTTTWin() {
+            const winPatterns = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+                [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+                [0, 4, 8], [2, 4, 6] // diagonals
+            ];
+            
+            return winPatterns.some(pattern => {
+                const [a, b, c] = pattern;
+                return tttBoard[a] !== '' && tttBoard[a] === tttBoard[b] && tttBoard[a] === tttBoard[c];
+            });
+        }
+
+        function checkTTTTie() {
+            return tttBoard.every(cell => cell !== '');
+        }
+
+        function updateTTTBoard() {
+            const cells = document.querySelectorAll('.ttt-cell');
+            cells.forEach((cell, index) => {
+                cell.textContent = tttBoard[index];
+                cell.classList.remove('X', 'O');
+                if (tttBoard[index]) {
+                    cell.classList.add(tttBoard[index]);
+                }
+            });
+        }
+
+        function resetTTT() {
+            tttBoard = ['', '', '', '', '', '', '', '', ''];
+            tttCurrentPlayer = 'X';
+            tttGameOver = false;
+            updateTTTBoard();
+            document.getElementById('tttResult').textContent = "Player X's turn";
+            document.getElementById('tttResult').style.color = 'var(--text-color)';
+        }
+
+        // ===== MATH GAME =====
+        function newMath() {
+            const operations = ['+', '-', '*'];
+            const operation = operations[Math.floor(Math.random() * operations.length)];
+            
+            let a, b;
+            
+            if (operation === '*') {
+                a = Math.floor(Math.random() * 9) + 1;
+                b = Math.floor(Math.random() * 9) + 1;
+            } else {
+                a = Math.floor(Math.random() * 20) + 1;
+                b = Math.floor(Math.random() * 20) + 1;
+                
+                if (operation === '-' && a < b) {
+                    [a, b] = [b, a];
+                }
+            }
+            
+            window.currentMathAnswer = eval(`${a} ${operation} ${b}`);
+            document.getElementById('mathQ').textContent = `${a} ${operation} ${b} = ?`;
+            document.getElementById('mathA').value = '';
+            document.getElementById('mathResult').textContent = '';
+        }
+
+        function checkMath() {
+            const userAnswer = parseFloat(document.getElementById('mathA').value);
+            
+            if (isNaN(userAnswer)) {
+                document.getElementById('mathResult').textContent = 'Please enter a number';
+                document.getElementById('mathResult').style.color = 'var(--danger-color)';
+                return;
+            }
+            
+            mathTotal++;
+            
+            if (Math.abs(userAnswer - window.currentMathAnswer) < 0.01) {
+                mathScore++;
+                document.getElementById('mathResult').textContent = 'Correct! 🎉';
+                document.getElementById('mathResult').style.color = 'var(--success-color)';
+                
+                // Show notification
+                showNotification('Math Challenge', 'Correct answer! Well done!', 'success');
+            } else {
+                document.getElementById('mathResult').textContent = `Wrong! The answer is ${window.currentMathAnswer}`;
+                document.getElementById('mathResult').style.color = 'var(--danger-color)';
+            }
+            
+            document.getElementById('mathScore').textContent = mathScore;
+            document.getElementById('mathTotal').textContent = mathTotal;
+            
+            // Auto-generate new question after delay
+            setTimeout(() => {
+                newMath();
+            }, 2000);
+        }
+
+        // ===== MEMORY GAME =====
+        function initMemory() {
+            const memoryBoard = document.getElementById('memoryGame');
+            memoryBoard.innerHTML = '';
+            
+            // Create card values (8 pairs)
+            const cardValues = ['🍎', '🍌', '🍒', '🍇', '🍊', '🍓', '🥝', '🍉'];
+            const cards = [...cardValues, ...cardValues]; // Duplicate for pairs
+            
+            // Shuffle cards
+            cards.sort(() => Math.random() - 0.5);
+            
+            memoryGameState = {
+                cards: cards,
+                flipped: [],
+                matched: [],
+                moves: 0
+            };
+            
+            // Create card elements
+            cards.forEach((value, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.dataset.value = value;
+                card.textContent = '?';
+                
+                card.addEventListener('click', () => flipCard(index));
+                memoryBoard.appendChild(card);
+            });
+            
+            // Update display
+            updateMemoryDisplay();
+            document.getElementById('memoryPlayAgain').style.display = 'none';
+        }
+
+        function flipCard(index) {
+            const card = document.querySelector(`.memory-card[data-index="${index}"]`);
+            
+            // Don't flip if already matched, already flipped, or two cards are already flipped
+            if (
+                memoryGameState.matched.includes(index) ||
+                memoryGameState.flipped.includes(index) ||
+                memoryGameState.flipped.length >= 2
+            ) {
+                return;
+            }
+            
+            // Flip the card
+            memoryGameState.flipped.push(index);
+            card.textContent = memoryGameState.cards[index];
+            card.classList.add('flipped');
+            
+            // Check for match if two cards are flipped
+            if (memoryGameState.flipped.length === 2) {
+                memoryGameState.moves++;
+                
+                const [firstIndex, secondIndex] = memoryGameState.flipped;
+                const firstValue = memoryGameState.cards[firstIndex];
+                const secondValue = memoryGameState.cards[secondIndex];
+                
+                if (firstValue === secondValue) {
+                    // Match found
+                    memoryGameState.matched.push(firstIndex, secondIndex);
+                    
+                    document.querySelectorAll(`.memory-card[data-index="${firstIndex}"], .memory-card[data-index="${secondIndex}"]`)
+                        .forEach(card => {
+                            card.classList.remove('flipped');
+                            card.classList.add('matched');
+                        });
+                    
+                    // Check if game is complete
+                    if (memoryGameState.matched.length === memoryGameState.cards.length) {
+                        setTimeout(() => {
+                            document.getElementById('memoryResult').textContent = `You won in ${memoryGameState.moves} moves! 🎉`;
+                            document.getElementById('memoryPlayAgain').style.display = 'inline-block';
+                            showNotification('Memory Game', `You won in ${memoryGameState.moves} moves!`, 'success');
+                        }, 500);
+                    }
+                } else {
+                    // No match, flip back after delay
+                    setTimeout(() => {
+                        document.querySelectorAll(`.memory-card[data-index="${firstIndex}"], .memory-card[data-index="${secondIndex}"]`)
+                            .forEach(card => {
+                                card.textContent = '?';
+                                card.classList.remove('flipped');
+                            });
+                    }, 1000);
+                }
+                
+                // Clear flipped cards after checking
+                setTimeout(() => {
+                    memoryGameState.flipped = [];
+                }, 1000);
+                
+                updateMemoryDisplay();
+            }
+        }
+
+        function updateMemoryDisplay() {
+            document.getElementById('movesCount').textContent = memoryGameState.moves;
+            document.getElementById('matchesCount').textContent = memoryGameState.matched.length / 2;
+        }
+
+        // ===== DUAS & FAVORITES =====
+        function addToFavorites(duaType) {
+            const favorites = JSON.parse(localStorage.getItem('duaFavorites')) || [];
+            
+            // Map duaType to display name
+            const duaNames = {
+                'knowledge': 'Dua for Knowledge',
+                'ease': 'Dua for Ease',
+                'success': 'Dua for Success',
+                'protection': 'Dua for Protection'
+            };
+            
+            if (!favorites.includes(duaType)) {
+                favorites.push(duaType);
+                localStorage.setItem('duaFavorites', JSON.stringify(favorites));
+                
+                // Update button appearance
+                const btn = document.getElementById(`${duaType}Btn`);
+                if (btn) {
+                    btn.innerHTML = '<i class="fas fa-star"></i> Favorited';
+                    btn.classList.add('favorited');
+                }
+                
+                showNotification('Added to Favorites', `${duaNames[duaType]} has been added to your favorites.`, 'success');
+                displayFavorites();
+            } else {
+                showNotification('Already in Favorites', `${duaNames[duaType]} is already in your favorites.`, 'warning');
+            }
+        }
+
+        function displayFavorites() {
+            const favoritesList = document.getElementById('favoritesList');
+            const favorites = JSON.parse(localStorage.getItem('duaFavorites')) || [];
+            
+            // Map duaType to display information
+            const duaInfo = {
+                'knowledge': {
+                    arabic: 'رَبِّ زِدْنِي عِلْمًا',
+                    transliteration: 'Rabbi zidni ilma',
+                    meaning: 'O my Lord, increase me in knowledge.'
+                },
+                'ease': {
+                    arabic: 'رَبِّ اشْرَحْ لِي صَدْرِي',
+                    transliteration: 'Rabbi ishrah li sadri',
+                    meaning: 'O Lord, expand my chest and ease my tasks.'
+                },
+                'success': {
+                    arabic: 'اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي',
+                    transliteration: 'Allahumma anfa\'ni bima \'allamtani',
+                    meaning: 'O Allah, benefit me with what You have taught me.'
+                },
+                'protection': {
+                    arabic: 'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ',
+                    transliteration: 'Hasbiyallahu la ilaha illa huwa',
+                    meaning: 'Allah is sufficient for me. There is no deity except Him.'
+                }
+            };
+            
+            if (favorites.length === 0) {
+                favoritesList.innerHTML = '<li><em>No favorites yet. Click "Add to Favorites" on any dua.</em></li>';
+                return;
+            }
+            
+            favoritesList.innerHTML = '';
+            favorites.forEach(duaType => {
+                const li = document.createElement('li');
+                li.style.padding = '10px';
+                li.style.marginBottom = '8px';
+                li.style.background = 'var(--light-color)';
+                li.style.borderRadius = '8px';
+                li.innerHTML = `
+                    <div style="font-weight: 600; margin-bottom: 5px;">
+                        ${duaType.charAt(0).toUpperCase() + duaType.slice(1)} Dua
+                    </div>
+                    <div style="font-size: 1.1rem; text-align: center; margin: 5px 0; color: var(--primary-color);">
+                        ${duaInfo[duaType].arabic}
+                    </div>
+                    <div style="font-style: italic; color: #666; font-size: 0.9rem;">
+                        "${duaInfo[duaType].transliteration}"
+                    </div>
+                    <div style="margin-top: 5px; font-size: 0.9rem;">
+                        ${duaInfo[duaType].meaning}
+                    </div>
+                    <button onclick="removeFromFavorites('${duaType}')" 
+                            style="margin-top: 10px; padding: 5px 10px; font-size: 0.8rem;" 
+                            class="secondary">
+                        <i class="fas fa-times"></i> Remove
+                    </button>
+                `;
+                favoritesList.appendChild(li);
+            });
+        }
+
+        function removeFromFavorites(duaType) {
+            let favorites = JSON.parse(localStorage.getItem('duaFavorites')) || [];
+            favorites = favorites.filter(item => item !== duaType);
+            localStorage.setItem('duaFavorites', JSON.stringify(favorites));
+            
+            // Reset button appearance
+            const btn = document.getElementById(`${duaType}Btn`);
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-star"></i> Add to Favorites';
+                btn.classList.remove('favorited');
+            }
+            
+            showNotification('Removed', 'Dua removed from favorites.', 'warning');
+            displayFavorites();
+        }
+
+        function clearFavorites() {
+            if (confirm('Are you sure you want to clear all favorites?')) {
+                localStorage.removeItem('duaFavorites');
+                
+                // Reset all favorite buttons
+                const buttons = ['knowledge', 'ease', 'success', 'protection'];
+                buttons.forEach(duaType => {
+                    const btn = document.getElementById(`${duaType}Btn`);
+                    if (btn) {
+                        btn.innerHTML = '<i class="fas fa-star"></i> Add to Favorites';
+                        btn.classList.remove('favorited');
+                    }
+                });
+                
+                showNotification('Favorites Cleared', 'All duas have been removed from favorites.', 'warning');
+                displayFavorites();
+            }
+        }
+
+        // ===== BREATHING EXERCISE =====
+        function startBreathingExercise() {
+            const breathingBtn = document.getElementById('breathingBtn');
+            const breathingCircle = document.getElementById('breathingCircle');
+            const breathingText = document.getElementById('breathingText');
+            
+            if (breathingActive) {
+                // Stop the exercise
+                clearInterval(breathingInterval);
+                breathingActive = false;
+                breathingBtn.innerHTML = '<i class="fas fa-play"></i> Start Exercise';
+                breathingCircle.textContent = 'Ready';
+                breathingCircle.style.transform = 'scale(1)';
+                breathingText.textContent = 'Inhale for 4 seconds, hold for 4, exhale for 6';
+                return;
+            }
+            
+            // Start the exercise
+            breathingActive = true;
+            breathingBtn.innerHTML = '<i class="fas fa-stop"></i> Stop Exercise';
+            
+            let phase = 0; // 0 = inhale, 1 = hold, 2 = exhale
+            let count = 0;
+            
+            breathingInterval = setInterval(() => {
+                if (phase === 0) { // Inhale
+                    breathingCircle.textContent = 'Breathe In';
+                    breathingText.textContent = `Inhale... ${4 - count}`;
+                    breathingCircle.style.transform = `scale(${1 + count * 0.1})`;
+                    
+                    if (count >= 3) {
+                        phase = 1;
+                        count = 0;
+                    }
+                } else if (phase === 1) { // Hold
+                    breathingCircle.textContent = 'Hold';
+                    breathingText.textContent = `Hold... ${4 - count}`;
+                    
+                    if (count >= 3) {
+                        phase = 2;
+                        count = 0;
+                    }
+                } else { // Exhale
+                    breathingCircle.textContent = 'Breathe Out';
+                    breathingText.textContent = `Exhale... ${6 - count}`;
+                    breathingCircle.style.transform = `scale(${1.4 - count * 0.067})`;
+                    
+                    if (count >= 5) {
+                        phase = 0;
+                        count = -1; // Will be incremented to 0
+                    }
+                }
+                
+                count++;
+            }, 1000);
+        }
+
+        // ===== NOTIFICATION SYSTEM =====
+        function showNotification(title, message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationTitle = document.getElementById('notificationTitle');
+            const notificationMessage = document.getElementById('notificationMessage');
+            const notificationIcon = notification.querySelector('.notification-icon');
+            
+            // Set content
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            
+            // Set type (color)
+            notification.className = `notification ${type}`;
+            
+            // Set icon based on type
+            if (type === 'success') {
+                notificationIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+            } else if (type === 'error') {
+                notificationIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+            } else if (type === 'warning') {
+                notificationIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+            }
+            
+            // Show notification
+            notification.classList.add('show');
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        function hideNotification() {
+            document.getElementById('notification').classList.remove('show');
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            // Set today's date in the task date field
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('modalTaskDate');
+            if (dateInput) {
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+            
+            // Update dashboard
+            updateDashboard();
+        };
+    </script>
+</body>
+</html>
